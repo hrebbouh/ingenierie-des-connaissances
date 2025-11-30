@@ -1,0 +1,152 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+
+###Exercice 1
+G1 = nx.DiGraph()
+G1.add_edges_from([
+    ("Oiseau", "Animal"),
+    ("Oiseau", "Voler"),
+    ("Mammifere", "Animal"),
+    ("Mammifere", "Allaite"),
+    ("Chauve-souris", "Mammifere"),
+    ("Chauve-souris", "Oiseau"),
+    ("Chauve-souris", "NePondPas")
+])
+plt.figure(figsize=(6,4))
+nx.draw(G1, with_labels=True, node_color="lightblue")
+plt.title("Exercice 1")
+plt.show()
+
+###2: Voler , Allaiter 
+###3 Conflits :La C-S ne pond pas des oeufs alors que les oiseaux pondent des oeufs en general 
+
+
+
+###Exo 2
+
+G2 = nx.DiGraph()
+G2.add_edges_from([
+    ("Poisson", "VitEau"),
+    ("VitEau", "Nage"),
+    ("Dauphin", "Mammifere"),
+    ("Mammifere", "Animal"),
+    ("Dauphin", "VitEau")
+])
+
+plt.figure(figsize=(6,4))
+nx.draw(G2, with_labels=True, node_color="lightgreen")
+plt.title("Exo 2")
+plt.show()
+
+
+
+
+
+###exercice 3
+
+G3 = nx.DiGraph()
+G3.add_edges_from([
+    ("Etudiant", "Personne"),
+    ("Etudiant", "EtudieDomaine"),
+    ("Enseignant", "Personne"),
+    ("Enseignant", "EnseigneDomaine"),
+    ("Professeur", "Enseignant"),
+    ("Professeur", "Chercheur")
+])
+
+plt.figure(figsize=(6,4))
+nx.draw(G3, with_labels=True, node_color="orange")
+plt.title("Exo 3")
+plt.show()
+
+
+###exercice4
+
+
+G4 = nx.DiGraph()
+G4.add_edges_from([
+    ("Chien", "Animal"),
+    ("Chat", "Animal"),
+    ("Animal", "EtreVivant"),
+    ("Chien", "Os"),
+    ("Chat", "Lait"),
+    ("Os", "Nourriture")
+])
+
+activation = {"Chien": 1.0}
+factor = 0.5
+levels = 3
+
+current = ["Chien"]
+for _ in range(levels):
+    next_nodes = []
+    for n in current:
+        for succ in G4.successors(n):
+            activation[succ] = activation.get(succ, 0) + activation[n] * factor
+            next_nodes.append(succ)
+    current = next_nodes
+
+plt.figure(figsize=(6,4))
+nx.draw(G4, with_labels=True, node_color="pink")
+plt.title("Exo 4")
+plt.show()
+
+
+###exercice5
+
+G5 = nx.DiGraph()
+G5.add_edges_from([
+    ("Oiseau", "Voler"),
+    ("OiseauNocturne", "ChasseNuit"),
+    ("Hibou", "OiseauNocturne"),
+    ("Pingouin", "Oiseau"),
+])
+G5.add_edges_from([
+    ("Pingouin", "NeVolePas"),
+    ("Hibou", "NeVitPasEau")
+])
+
+
+##Pingouin : Oiseau, Ne Peut Pas Voiler
+###Hibou : Oiseau, OiseauNocturne, ChasseNuit, Ne vit pas dans l eau 
+
+###exo6
+
+G6 = nx.DiGraph()
+G6.add_edges_from([
+    ("Etudiant", "Personne"),
+    ("Etudiant", "NonTravailleur"),
+    ("Ali", "Etudiant")
+])
+
+plt.figure(figsize=(6,4))
+nx.draw(G6, with_labels=True, node_color="lightgray")
+plt.title("Exercice 6")
+plt.show()
+
+
+
+###exo 7
+
+G7 = nx.DiGraph()
+G7.add_edges_from([
+    ("Fièvre", "Maladie"),
+    ("Toux", "MaladieResp"),
+    ("Grippe", "MaladieResp"),
+    ("Grippe", "Fièvre"),
+    ("Grippe", "Toux"),
+    ("Pneumonie", "MaladieResp"),
+    ("Pneumonie", "Fièvre"),
+    ("Pneumonie", "DouleurPoitrine")
+])
+
+symptomes = {"Fièvre", "Toux"}
+
+possibles = []
+for maladie in ["Grippe", "Pneumonie"]:
+    s = set(G7.successors(maladie))
+    if symptomes.issubset(s):
+        possibles.append(maladie)
+
+print("Maladies possibles avec fièvre + toux :", possibles)
+
